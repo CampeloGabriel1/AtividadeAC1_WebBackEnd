@@ -18,7 +18,7 @@ public class AlunoRepository{
 
     @Transactional
     public Aluno inserir(Aluno aluno) {
-        entityManager.merge(aluno);
+        entityManager.persist(aluno);
         return aluno;
     }
 
