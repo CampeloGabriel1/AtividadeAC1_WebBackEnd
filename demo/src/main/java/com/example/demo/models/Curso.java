@@ -1,5 +1,6 @@
 package com.example.demo.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -8,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 import java.util.List;
 
 @Entity
@@ -22,6 +24,7 @@ public class Curso {
     private String nome;
 
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     private List<Aluno> alunos;
 
     public Curso() {
@@ -63,6 +66,11 @@ public class Curso {
     public void removeAluno(Aluno aluno) {
         alunos.remove(aluno);
         aluno.setCurso(null);
+    }
+
+    @Override
+    public String toString() {
+        return "Curso{" + "id=" + id + ", nome='" + nome + '\'' + '}';
     }
 }
 

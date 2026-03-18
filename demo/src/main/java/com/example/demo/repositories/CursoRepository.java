@@ -37,7 +37,7 @@ public class CursoRepository {
     }
 
     public List<Curso> selecionarTodos()  {
-        return entityManager.createQuery("SELECT c FROM Curso c", Curso.class).getResultList();
+        return entityManager.createQuery("FROM Curso c", Curso.class).getResultList();
     }
 
     public Curso buscarPorId(Long id) {

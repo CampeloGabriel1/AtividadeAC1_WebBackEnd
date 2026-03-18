@@ -1,5 +1,7 @@
 package com.example.demo.models;
 
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,6 +23,7 @@ public class Aluno {
 
     @ManyToOne
     @JoinColumn(name = "idCurso", nullable = false)
+    @JsonBackReference
     private Curso curso;
 
     public Aluno() {
@@ -62,6 +65,16 @@ public class Aluno {
 
     public void setCurso(Curso curso) {
         this.curso = curso;
+    }
+
+    @Override
+    public String toString() {
+        return "Aluno{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", anoIngresso=" + anoIngresso +
+                ", curso=" + (curso != null ? curso.getNome() : "null") +
+                '}';
     }
 }
 
